@@ -28,8 +28,8 @@
   $("untertitel").textContent = D.untertitel || "";
   $("kurztext").textContent = D.kurztext || "";
   $("jahr").textContent = new Date().getFullYear();
-  if (D.unreleased) { $("unreleased-bar").href = D.unreleased; $("unreleased-btn").href = D.unreleased; }
-  else { $("unreleased-bar").hidden = true; $("unreleased-btn").hidden = true; }
+  if (D.unreleased) $("unreleased-btn").href = D.unreleased;
+  else $("unreleased-btn").hidden = true;
   if (D.kommission) { $("kommission-link").href = D.kommission; $("insta-btn").href = D.kommission; }
   if (D.appsLink) { $("apps-link").href = D.appsLink; $("footer-apps").href = D.appsLink; }
   if (D.startLink) $("footer-start").href = D.startLink;
@@ -340,6 +340,43 @@
   } else document.querySelectorAll(".reveal").forEach(function (r) { r.classList.add("show"); });
   function navCheck() { $("nav").classList.toggle("solid", window.scrollY > 30); }
   window.addEventListener("scroll", navCheck, { passive: true }); navCheck();
+
+  /* ---------- Video ganz oben ---------- */
+  (function () {
+    var V = D.video, box = $("hero-video-box"), vid = $("hero-video"), knopfV = $("hv-play");
+    if (!box) return;
+    if (!V || !V.datei) { box.hidden = true; return; }
+    $("video-titel").textContent = V.titel || "";
+    $("video-untertitel").textContent = V.untertitel || "";
+    if (V.link) $("video-link").href = V.link; else $("video-link").hidden = true;
+    if (V.bild) vid.poster = V.bild;
+    if (vid.querySelector("source").getAttribute("src") !== V.datei) { vid.querySelector("source").src = V.datei; vid.load(); }
+    // Stumme Vorschau nur auf großen Bildschirmen, ohne Datensparmodus und ohne "Bewegung reduzieren".
+    var spar = navigator.connection && navigator.connection.saveData;
+    var vorschau = !spar && window.matchMedia("(min-width: 700px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (vorschau) {
+      vid.preload = "auto";
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          if (!vid.muted) return;
+          es[0].isIntersecting ? vid.play().catch(function () {}) : vid.pause();
+        }, { threshold: 0.25 }).observe(vid);
+      } else vid.play().catch(function () {});
+    }
+    knopfV.addEventListener("click", function () {
+      audio.pause();
+      vid.muted = false; vid.loop = false; vid.controls = true; vid.currentTime = 0;
+      knopfV.hidden = true;
+      vid.play().catch(function () {});
+    });
+    vid.addEventListener("ended", function () {
+      vid.controls = false; vid.muted = true; vid.loop = true; knopfV.hidden = false;
+      if (vorschau) vid.play().catch(function () {});
+    });
+    // Song und Video sollen nie gleichzeitig mit Ton laufen.
+    vid.addEventListener("play", function () { if (!vid.muted) audio.pause(); });
+    audio.addEventListener("play", function () { if (!vid.muted) vid.pause(); });
+  })();
 
   /* ---------- Wellenform im Kopfbereich ---------- */
   var cv = $("wave"), cx = cv.getContext("2d"), analyser = null, daten = null;

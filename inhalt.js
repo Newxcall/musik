@@ -11,7 +11,16 @@ window.INHALT = {
   untertitel: "Producer · Mixing · Mastering · Vocals",
   kurztext: "Seit 7 Jahren baue ich Songs von der ersten Idee bis zum fertigen Master – Beat, Gesang, Mix und Master aus einer Hand.",
 
-  // Ganz oben auf der Seite: unveröffentlichte Songs
+  // Ganz oben auf der Seite: das neueste Video (Datei liegt im Ordner video/)
+  video: {
+    titel: "Phase",
+    untertitel: "Lyrics Video",
+    datei: "video/phase.mp4",
+    bild: "video/phase.jpg",
+    link: "https://www.youtube.com/@newcall3843"
+  },
+
+  // Unveröffentlichte Songs
   unreleased: "https://www.youtube.com/@newcall3843",
 
   // Aufträge & Kommissionen laufen über Instagram
