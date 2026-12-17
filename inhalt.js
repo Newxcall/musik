@@ -9,7 +9,7 @@
 window.INHALT = {
   kuenstlername: "Newcall",
   untertitel: "Producer · Mixing · Mastering · Vocals",
-  kurztext: "Seit 7 Jahren baue ich Songs von der ersten Idee bis zum fertigen Master – Beat, Gesang, Mix und Master aus einer Hand.",
+  kurztext: "Seit 7 Jahren baue ich Songs von der ersten Idee bis zum fertigen Master. Beat, Gesang, Mix und Master mache ich selbst.",
 
   // Ganz oben auf der Seite: das neueste Video (Datei liegt im Ordner video/)
   video: {
@@ -38,15 +38,15 @@ window.INHALT = {
 
   // Nur falls der Lizenz-Dienst nicht erreichbar ist (sonst kommen Leistungen + Preise aus dem Admin)
   leistungen: [
-    { titel: "Produktion", text: "Beat oder komplettes Instrumental – vom Sounddesign bis zum fertigen Arrangement." },
+    { titel: "Produktion", text: "Beat oder komplettes Instrumental, vom Sounddesign bis zum fertigen Arrangement." },
     { titel: "Mixing", text: "Klarer, druckvoller Mix, in dem jede Spur ihren Platz hat. Vocals stehen vorne." },
     { titel: "Mastering", text: "Laut, sauber und bereit für Spotify, Apple Music und Co." },
     { titel: "Gesang & Vocals", text: "Eigener Gesang, Hooks, Backings und Vocal-Editing für deinen Song." }
   ],
 
   ueberMich: [
-    "Ich mache seit sieben Jahren Musik – als Producer, Mixing- und Mastering-Engineer und Sänger.",
-    "Weil ich alle Schritte selbst beherrsche, klingt ein Song bei mir von Anfang an wie aus einem Guss. Du bekommst ehrliches Feedback, schnelle Antworten und so viele Korrekturen, bis es passt."
+    "Ich mache seit sieben Jahren Musik, als Producer, als Mixing- und Mastering-Engineer und als Sänger.",
+    "Weil ich jeden Schritt selbst mache, passen Beat, Gesang, Mix und Master von Anfang an zusammen. Du bekommst ehrliches Feedback, schnelle Antworten und so viele Korrekturen, bis es passt."
   ],
 
   fakten: [
