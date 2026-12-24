@@ -2,6 +2,7 @@
 
 Aufruf (oder songs_aktualisieren.bat):  .venv\\Scripts\\python werkzeug\\youtube_songs.py
 Schon geladene Songs werden übersprungen, neue Videos kommen oben dazu.
+Von Hand eingetragene Songs ohne YouTube-Kennung ("youtube": "") bleiben oben stehen, bis ein Video mit demselben Titel auf dem Kanal ist.
 """
 import io
 import json
@@ -73,12 +74,15 @@ def mp3(vid, ziel):
 def main():
     os.makedirs(MUSIK, exist_ok=True)
     os.makedirs(COVER, exist_ok=True)
-    alt = {}
+    alt, eigene = {}, []
     if os.path.exists(AUSGABE):
         text = open(AUSGABE, encoding="utf-8").read()
         try:
             for s in json.loads(text[text.index("["):text.rindex("]") + 1]):
-                alt[s["youtube"]] = s
+                if s["youtube"]:
+                    alt[s["youtube"]] = s
+                else:
+                    eigene.append(s)
         except ValueError:
             pass
     songs = []
@@ -99,6 +103,8 @@ def main():
         if not os.path.exists(os.path.join(HIER, datei)):
             print("MP3  ", eintrag["titel"]); mp3(vid, os.path.join(HIER, datei))
         songs.append(eintrag)
+    da = {s["titel"].casefold() for s in songs}
+    songs = [s for s in eigene if s["titel"].casefold() not in da] + songs
     with open(AUSGABE, "w", encoding="utf-8", newline="\n") as f:
         f.write("// Automatisch erzeugt von werkzeug/youtube_songs.py – nicht von Hand ändern.\n")
         f.write("window.SONGS = " + json.dumps(songs, ensure_ascii=False, indent=2) + ";\n")

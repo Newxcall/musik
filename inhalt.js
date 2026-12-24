@@ -44,6 +44,12 @@ window.INHALT = {
     { titel: "Gesang & Vocals", text: "Eigener Gesang, Hooks, Backings und Vocal-Editing für deinen Song." }
   ],
 
+  // Hörbeispiele „Vorher / Nachher“ unter den Leistungen. Solange die Liste leer ist, erscheint der Bereich nicht.
+  // Beide Dateien müssen denselben Ausschnitt haben (gleicher Anfang, gleiche Länge, am besten 20 bis 40 Sekunden).
+  // Beispiel: { titel: "Mastering", text: "Deutschpop, 90 BPM", vorher: "beispiele/master-vorher.mp3", nachher: "beispiele/master-nachher.mp3" }
+  hoerbeispiele: [
+  ],
+
   ueberMich: [
     "Ich mache seit sieben Jahren Musik, als Producer, als Mixing- und Mastering-Engineer und als Sänger.",
     "Weil ich jeden Schritt selbst mache, passen Beat, Gesang, Mix und Master von Anfang an zusammen. Du bekommst ehrliches Feedback, schnelle Antworten und so viele Korrekturen, bis es passt."

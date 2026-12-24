@@ -323,6 +323,46 @@
       });
   });
 
+  /* ---------- Hörbeispiele: Vorher / Nachher (Dateien stehen in inhalt.js) ----------
+     Beide Fassungen laufen gleichzeitig, zu hören ist immer nur eine. So bleibt man beim Umschalten an derselben Stelle. */
+  (function () {
+    var liste = (D.hoerbeispiele || []).filter(function (b) { return b.vorher && b.nachher; });
+    if (!liste.length) return;
+    var box = $("beispiele"), alle = [];
+    box.hidden = false;
+    box.appendChild(el("h3", null, "Vorher und nachher"));
+    liste.forEach(function (b) {
+      var z = el("div", "beispiel"), info = el("div");
+      info.appendChild(el("strong", null, b.titel || "Hörbeispiel"));
+      if (b.text) info.appendChild(el("p", null, b.text));
+      var vor = new Audio(), nach = new Audio(), hoer = "vorher";
+      [[vor, b.vorher], [nach, b.nachher]].forEach(function (p) { p[0].preload = "none"; p[0].src = p[1]; });
+      nach.muted = true;
+      var play = el("button", "p-btn", "▶"); play.type = "button"; play.setAttribute("aria-label", (b.titel || "Hörbeispiel") + " abspielen");
+      var wahl = el("div", "ab"); wahl.setAttribute("role", "group"); wahl.setAttribute("aria-label", "Fassung");
+      var kA = el("button", null, "Vorher"), kB = el("button", null, "Nachher"); kA.type = kB.type = "button";
+      function zeige() {
+        vor.muted = hoer !== "vorher"; nach.muted = hoer !== "nachher";
+        kA.setAttribute("aria-pressed", String(hoer === "vorher")); kB.setAttribute("aria-pressed", String(hoer === "nachher"));
+        play.textContent = vor.paused ? "▶" : "❚❚";
+      }
+      function halt() { vor.pause(); nach.pause(); zeige(); }
+      function nimm(w) { hoer = w; if (Math.abs(nach.currentTime - vor.currentTime) > 0.05) nach.currentTime = vor.currentTime; zeige(); }
+      kA.addEventListener("click", function () { nimm("vorher"); }); kB.addEventListener("click", function () { nimm("nachher"); });
+      play.addEventListener("click", function () {
+        if (!vor.paused) { halt(); return; }
+        alle.forEach(function (h) { if (h !== halt) h(); });
+        audio.pause(); $("hero-video").pause();
+        nach.currentTime = vor.currentTime; vor.play().catch(function () {}); nach.play().catch(function () {}); zeige();
+      });
+      vor.addEventListener("ended", function () { halt(); vor.currentTime = nach.currentTime = 0; });
+      vor.addEventListener("play", zeige); audio.addEventListener("play", halt); $("hero-video").addEventListener("play", function () { if (!$("hero-video").muted) halt(); });
+      wahl.appendChild(kA); wahl.appendChild(kB);
+      z.appendChild(play); z.appendChild(info); z.appendChild(wahl); box.appendChild(z);
+      alle.push(halt); zeige();
+    });
+  })();
+
   /* ---------- Über mich ---------- */
   (D.ueberMich || []).forEach(function (t) { $("ueber-text").appendChild(el("p", null, t)); });
   (D.fakten || []).forEach(function (f) {

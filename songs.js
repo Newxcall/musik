@@ -1,6 +1,15 @@
 // Automatisch erzeugt von werkzeug/youtube_songs.py – nicht von Hand ändern.
 window.SONGS = [
   {
+    "titel": "Phase",
+    "feat": "",
+    "jahr": "2026",
+    "dauer": 167,
+    "youtube": "",
+    "datei": "musik/phase.mp3",
+    "cover": "bilder/cover/phase.jpg"
+  },
+  {
     "titel": "Teilzeit LOVE",
     "feat": "",
     "jahr": "2026",
